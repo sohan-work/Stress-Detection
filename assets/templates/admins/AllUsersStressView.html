@@ -1,0 +1,125 @@
+{%extends 'admins/adminbase.html'%}
+{%load static%}
+
+{%block contents%}
+
+<div class="page-content">
+	<!-- Page Header -->
+	<div style="margin-bottom: 32px;">
+		<h2 style="color: #1e293b; font-size: 32px; font-weight: 700; margin-bottom: 8px;">
+			<i class="fa fa-file-image-o" style="color: #f97316; margin-right: 12px;"></i>
+			Stress Detection Analysis
+		</h2>
+		<p style="color: #64748b; font-size: 16px; margin: 0;">
+			View all stress detection results from uploaded images
+		</p>
+	</div>
+
+	<!-- Analysis Table -->
+	<div class="modern-table-container">
+		<table class="modern-table">
+			<thead>
+				<tr>
+					<th>S.No</th>
+					<th>User</th>
+					<th>File Name</th>
+					<th>Emotion</th>
+					<th>Image</th>
+					<th>Date & Time</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for i in data %}
+				<tr>
+					<td style="font-weight: 600; color: #1e293b;">{{forloop.counter}}</td>
+					<td style="font-weight: 600;">
+						<div style="display: flex; align-items: center; gap: 10px;">
+							<div style="width: 32px; height: 32px; background: linear-gradient(135deg, #0891b2, #06b6d4); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: 600;">
+								{{i.username|slice:":1"|upper}}
+							</div>
+							{{i.username}}
+						</div>
+					</td>
+					<td style="font-family: monospace; font-size: 13px;">{{i.filename}}</td>
+					<td>
+						{% if i.emotions == 'Happy' or i.emotions == 'Neutral' %}
+							<span class="badge badge-success">
+								<i class="fa fa-smile-o"></i> {{i.emotions}}
+							</span>
+						{% else %}
+							<span class="badge badge-warning">
+								<i class="fa fa-frown-o"></i> {{i.emotions}}
+							</span>
+						{% endif %}
+					</td>
+					<td>
+						<img src="{{i.file}}" class="img-thumbnail-modern" alt="Analysis Image">
+					</td>
+					<td style="font-size: 13px;">
+						<i class="fa fa-clock-o" style="color: #64748b; margin-right: 5px;"></i>
+						{{i.cdate}}
+					</td>
+					<td>
+						<div style="display: flex; gap: 8px;">
+							<a href="{{ i.file }}" target="_blank" class="btn-action btn-download">
+								<i class="fa fa-download"></i> Download
+							</a>
+							<a href="/UserEmotionsDetect/?imgname={{ i.filename }}" class="btn-action btn-primary">
+								<i class="fa fa-eye"></i> Details
+							</a>
+						</div>
+					</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+
+	<!-- Emotion Statistics -->
+	<div style="margin-top: 32px;">
+		<h3 style="color: #1e293b; font-size: 22px; font-weight: 700; margin-bottom: 20px;">
+			<i class="fa fa-pie-chart" style="color: #7c3aed; margin-right: 10px;"></i>
+			Emotion Distribution
+		</h3>
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px;">
+			<div style="background: linear-gradient(135deg, #dcfce7, #bbf7d0); padding: 20px; border-radius: 12px; text-align: center;">
+				<div style="font-size: 28px; font-weight: 700; color: #166534; margin-bottom: 4px;">
+					{% for i in data %}{% if i.emotions == 'Happy' %}1{% endif %}{% endfor %}
+				</div>
+				<div style="color: #166534; font-size: 13px; font-weight: 600;">
+					<i class="fa fa-smile-o"></i> Happy
+				</div>
+			</div>
+			
+			<div style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); padding: 20px; border-radius: 12px; text-align: center;">
+				<div style="font-size: 28px; font-weight: 700; color: #1e40af; margin-bottom: 4px;">
+					{% for i in data %}{% if i.emotions == 'Neutral' %}1{% endif %}{% endfor %}
+				</div>
+				<div style="color: #1e40af; font-size: 13px; font-weight: 600;">
+					<i class="fa fa-meh-o"></i> Neutral
+				</div>
+			</div>
+			
+			<div style="background: linear-gradient(135deg, #fed7aa, #fdba74); padding: 20px; border-radius: 12px; text-align: center;">
+				<div style="font-size: 28px; font-weight: 700; color: #92400e; margin-bottom: 4px;">
+					{% for i in data %}{% if i.emotions == 'Sad' %}1{% endif %}{% endfor %}
+				</div>
+				<div style="color: #92400e; font-size: 13px; font-weight: 600;">
+					<i class="fa fa-frown-o"></i> Sad
+				</div>
+			</div>
+			
+			<div style="background: linear-gradient(135deg, #fecaca, #fca5a5); padding: 20px; border-radius: 12px; text-align: center;">
+				<div style="font-size: 28px; font-weight: 700; color: #991b1b; margin-bottom: 4px;">
+					{% for i in data %}{% if i.emotions == 'Angry' %}1{% endif %}{% endfor %}
+				</div>
+				<div style="color: #991b1b; font-size: 13px; font-weight: 600;">
+					<i class="fa fa-exclamation-triangle"></i> Stressed
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{%endblock%}

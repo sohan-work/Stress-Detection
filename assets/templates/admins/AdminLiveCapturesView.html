@@ -1,0 +1,73 @@
+{%extends 'admins/adminbase.html'%}
+{%load static%}
+
+{%block contents%}
+<div class="contact">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="section_title_container text-center">
+                    <h2 class="section_title">Live Camera Captures - All Users</h2>
+                    <div class="section_subtitle"><p>View all images captured during live stress detection sessions</p></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="table-responsive">
+                    {% if data %}
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>S.No</th>
+                                <th>User Name</th>
+                                <th>Login ID</th>
+                                <th>Email</th>
+                                <th>Capture Date & Time</th>
+                                <th>Detected Emotion/Stress</th>
+                                <th>Image</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in data %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ item.username }}</td>
+                                <td>{{ item.loginid }}</td>
+                                <td>{{ item.email }}</td>
+                                <td>{{ item.cdate|date:"d M Y, h:i A" }}</td>
+                                <td>
+                                    <span class="badge badge-info" style="font-size: 14px; padding: 8px 12px;">
+                                        {{ item.emotions }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <img src="/media/{{ item.filename }}" 
+                                         alt="Live Capture" 
+                                         style="max-width: 120px; max-height: 120px; border-radius: 5px; cursor: pointer;"
+                                         onclick="window.open('/media/{{ item.filename }}', '_blank')"
+                                         title="Click to view full size">
+                                    <br>
+                                    <small class="text-muted">Click to enlarge</small>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="alert alert-success mt-3">
+                        <strong><i class="fa fa-check-circle"></i> Total Live Captures:</strong> {{ data|length }}
+                        <br>
+                        <small>These images were automatically captured during live stress detection sessions</small>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-warning text-center">
+                        <h4><i class="fa fa-info-circle"></i> No live captures found!</h4>
+                        <p>Users need to use the live camera detection feature to generate captures.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

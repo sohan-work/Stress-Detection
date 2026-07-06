@@ -1,0 +1,159 @@
+{%extends 'base.html'%}
+{%load static%}
+
+{%block contents%}
+
+<div class="register-section" style="padding: 80px 0; background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%); position: relative;">
+	<!-- Team collaboration background -->
+	<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80') center/cover; opacity: 0.08;"></div>
+	<div class="container" style="position: relative; z-index: 2;">
+		<div class="row justify-content-center">
+			<div class="col-lg-7 col-md-9">
+				<div class="modern-card" style="padding: 3rem;">
+					<div class="text-center mb-4">
+						<div style="width: 75px; height: 75px; background: linear-gradient(135deg, #0891b2, #06b6d4); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 22px;">
+							<i class="fa fa-user-plus" style="font-size: 34px; color: white;"></i>
+						</div>
+						<h2 style="font-size: 30px; font-weight: 700; color: var(--dark-text); margin-bottom: 7px;">
+							Create Your Account
+						</h2>
+						<p style="font-size: 15px; color: var(--gray-text);">
+							Join us to start monitoring your stress levels
+						</p>
+					</div>
+					
+					{% if messages %}
+					<div class="alert alert-modern" style="background: #d1fae5; color: #065f46; margin-bottom: 24px;">
+						{% for message in messages %}
+						<i class="fa fa-check-circle" style="margin-right: 8px;"></i>{{ message }}
+						{% endfor %}
+					</div>
+					{% endif %}
+					
+					<form action="{%url 'UserRegisterActions'%}" method="POST">
+						{% csrf_token %}
+						<div class="row">
+							<div class="col-md-6">
+								<div class="form-group" style="margin-bottom: 20px;">
+									<label style="font-weight: 600; color: var(--dark-text); margin-bottom: 8px; display: block;">
+										<i class="fa fa-user" style="margin-right: 6px; color: var(--primary-color);"></i>Full Name
+									</label>
+									{{form.name}}
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group" style="margin-bottom: 20px;">
+									<label style="font-weight: 600; color: var(--dark-text); margin-bottom: 8px; display: block;">
+										<i class="fa fa-id-card" style="margin-right: 6px; color: var(--primary-color);"></i>Login ID
+									</label>
+									{{form.loginid}}
+								</div>
+							</div>
+						</div>
+						
+						<div class="row">
+							<div class="col-md-6">
+								<div class="form-group" style="margin-bottom: 20px;">
+									<label style="font-weight: 600; color: var(--dark-text); margin-bottom: 8px; display: block;">
+										<i class="fa fa-lock" style="margin-right: 6px; color: var(--primary-color);"></i>Password
+									</label>
+									{{form.password}}
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group" style="margin-bottom: 20px;">
+									<label style="font-weight: 600; color: var(--dark-text); margin-bottom: 8px; display: block;">
+										<i class="fa fa-phone" style="margin-right: 6px; color: var(--primary-color);"></i>Mobile Number
+									</label>
+									{{form.mobile}}
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-group" style="margin-bottom: 20px;">
+							<label style="font-weight: 600; color: var(--dark-text); margin-bottom: 8px; display: block;">
+								<i class="fa fa-envelope" style="margin-right: 6px; color: var(--primary-color);"></i>Email Address
+							</label>
+							{{form.email}}
+						</div>
+						
+						<div class="row">
+							<div class="col-md-6">
+								<div class="form-group" style="margin-bottom: 20px;">
+									<label style="font-weight: 600; color: var(--dark-text); margin-bottom: 8px; display: block;">
+										<i class="fa fa-map-marker" style="margin-right: 6px; color: var(--primary-color);"></i>Locality
+									</label>
+									{{form.locality}}
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group" style="margin-bottom: 20px;">
+									<label style="font-weight: 600; color: var(--dark-text); margin-bottom: 8px; display: block;">
+										<i class="fa fa-building" style="margin-right: 6px; color: var(--primary-color);"></i>City
+									</label>
+									{{form.city}}
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-group" style="margin-bottom: 20px;">
+							<label style="font-weight: 600; color: var(--dark-text); margin-bottom: 8px; display: block;">
+								<i class="fa fa-home" style="margin-right: 6px; color: var(--primary-color);"></i>Address
+							</label>
+							{{form.address}}
+						</div>
+						
+						<div class="form-group" style="margin-bottom: 24px;">
+							<label style="font-weight: 600; color: var(--dark-text); margin-bottom: 8px; display: block;">
+								<i class="fa fa-globe" style="margin-right: 6px; color: var(--primary-color);"></i>State
+							</label>
+							{{form.state}}
+						</div>
+						
+						{{form.status}}
+						
+						<button type="submit" class="btn-modern btn-modern-primary" style="width: 100%; margin-bottom: 20px;">
+							<i class="fa fa-check" style="margin-right: 8px;"></i>Create Account
+						</button>
+						
+						<div class="text-center">
+							<p style="color: var(--gray-text); font-size: 15px; margin: 0;">
+								Already have an account? 
+								<a href="{%url 'UserLogin'%}" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
+									Login Here
+								</a>
+							</p>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.register-section input[type="text"],
+	.register-section input[type="password"],
+	.register-section input[type="email"],
+	.register-section input[type="tel"],
+	.register-section textarea,
+	.register-section select {
+		padding: 13px 17px;
+		border: 2px solid var(--border-color);
+		border-radius: 8px;
+		font-size: 14px;
+		transition: all 0.2s ease;
+		background: white;
+		width: 100%;
+	}
+	
+	.register-section input:focus,
+	.register-section textarea:focus,
+	.register-section select:focus {
+		border-color: #0891b2;
+		box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+		outline: none;
+	}
+</style>
+
+{%endblock%}

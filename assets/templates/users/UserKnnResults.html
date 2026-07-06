@@ -1,0 +1,159 @@
+{%extends 'users/userbase.html'%}
+{%load static%}
+
+{%block contents%}
+
+<!-- Page Header -->
+<div style="background: linear-gradient(135deg, #059669 0%, #10b981 100%); padding: 42px 0;">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 text-center">
+				<h1 style="font-size: 32px; font-weight: 700; color: white; margin-bottom: 8px;">
+					<i class="fa fa-bar-chart" style="margin-right: 10px;"></i>KNN Algorithm Results
+				</h1>
+				<p style="font-size: 15px; color: rgba(255,255,255,0.9); margin: 0;">
+					K-Nearest Neighbors classification performance metrics
+				</p>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Performance Metrics -->
+<div class="container" style="margin-top: 40px; margin-bottom: 50px;">
+	<!-- Key Metrics Cards -->
+	<div class="row mb-4">
+		<div class="col-lg-4 col-md-6 mb-4">
+			<div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border-left: 4px solid #059669;">
+				<div style="display: flex; align-items: center; justify-content: space-between;">
+					<div>
+						<p style="font-size: 13px; color: #6b7280; margin: 0 0 6px 0; font-weight: 600; text-transform: uppercase;">Accuracy</p>
+						<h3 style="font-size: 32px; font-weight: 700; color: #059669; margin: 0;">{{accuracy}}%</h3>
+					</div>
+					<div style="width: 60px; height: 60px; background: linear-gradient(135deg, #d1fae5, #a7f3d0); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+						<i class="fa fa-check-circle" style="font-size: 28px; color: #059669;"></i>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="col-lg-4 col-md-6 mb-4">
+			<div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border-left: 4px solid #0891b2;">
+				<div style="display: flex; align-items: center; justify-content: space-between;">
+					<div>
+						<p style="font-size: 13px; color: #6b7280; margin: 0 0 6px 0; font-weight: 600; text-transform: uppercase;">Precision</p>
+						<h3 style="font-size: 32px; font-weight: 700; color: #0891b2; margin: 0;">{{precision}}</h3>
+					</div>
+					<div style="width: 60px; height: 60px; background: linear-gradient(135deg, #cffafe, #a5f3fc); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+						<i class="fa fa-crosshairs" style="font-size: 28px; color: #0891b2;"></i>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="col-lg-4 col-md-6 mb-4">
+			<div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border-left: 4px solid #f97316;">
+				<div style="display: flex; align-items: center; justify-content: space-between;">
+					<div>
+						<p style="font-size: 13px; color: #6b7280; margin: 0 0 6px 0; font-weight: 600; text-transform: uppercase;">Classification Error</p>
+						<h3 style="font-size: 32px; font-weight: 700; color: #f97316; margin: 0;">{{classificationerror}}</h3>
+					</div>
+					<div style="width: 60px; height: 60px; background: linear-gradient(135deg, #fed7aa, #fdba74); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+						<i class="fa fa-exclamation-triangle" style="font-size: 28px; color: #f97316;"></i>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- Additional Metrics -->
+	<div class="row mb-4">
+		<div class="col-lg-4 col-md-6 mb-4">
+			<div style="background: white; border-radius: 12px; padding: 20px 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+				<div style="display: flex; justify-content: space-between; align-items: center;">
+					<div>
+						<p style="font-size: 13px; color: #6b7280; margin: 0 0 4px 0; font-weight: 500;">Sensitivity</p>
+						<p style="font-size: 22px; font-weight: 700; color: #1f2937; margin: 0;">{{sensitivity}}</p>
+					</div>
+					<i class="fa fa-heartbeat" style="font-size: 24px; color: #7c3aed;"></i>
+				</div>
+			</div>
+		</div>
+		
+		<div class="col-lg-4 col-md-6 mb-4">
+			<div style="background: white; border-radius: 12px; padding: 20px 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+				<div style="display: flex; justify-content: space-between; align-items: center;">
+					<div>
+						<p style="font-size: 13px; color: #6b7280; margin: 0 0 4px 0; font-weight: 500;">Specificity</p>
+						<p style="font-size: 22px; font-weight: 700; color: #1f2937; margin: 0;">{{Specificity}}</p>
+					</div>
+					<i class="fa fa-filter" style="font-size: 24px; color: #ec4899;"></i>
+				</div>
+			</div>
+		</div>
+		
+		<div class="col-lg-4 col-md-6 mb-4">
+			<div style="background: white; border-radius: 12px; padding: 20px 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+				<div style="display: flex; justify-content: space-between; align-items: center;">
+					<div>
+						<p style="font-size: 13px; color: #6b7280; margin: 0 0 4px 0; font-weight: 500;">False Positive Rate</p>
+						<p style="font-size: 22px; font-weight: 700; color: #1f2937; margin: 0;">{{fsp}}</p>
+					</div>
+					<i class="fa fa-times-circle" style="font-size: 24px; color: #dc2626;"></i>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- Data Table -->
+	<div class="row">
+		<div class="col-12">
+			<div style="background: white; border-radius: 14px; padding: 32px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+				<h3 style="font-size: 22px; font-weight: 700; color: #1f2937; margin-bottom: 20px;">
+					<i class="fa fa-table" style="margin-right: 10px; color: #0891b2;"></i>Detailed Results Data
+				</h3>
+				
+				<div style="overflow-x: auto; background: #f8fafc; border-radius: 8px; padding: 16px;">
+					{{data | safe}}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	/* Style the injected table */
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		background: white;
+		border-radius: 8px;
+		overflow: hidden;
+	}
+	
+	table thead {
+		background: linear-gradient(135deg, #059669, #10b981);
+		color: white;
+	}
+	
+	table th {
+		padding: 12px 16px;
+		text-align: left;
+		font-weight: 600;
+		font-size: 13px;
+		text-transform: uppercase;
+	}
+	
+	table td {
+		padding: 12px 16px;
+		border-bottom: 1px solid #e5e7eb;
+		color: #1f2937;
+		font-size: 14px;
+	}
+	
+	table tbody tr:hover {
+		background: #f0fdf4;
+	}
+</style>
+
+{%endblock%}

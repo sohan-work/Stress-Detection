@@ -1,0 +1,198 @@
+{%extends 'users/userbase.html'%}
+{%load static%}
+
+{%block contents%}
+<div class="contact">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="section_title_container text-center">
+                    <h2 class="section_title">📊 My Session Analysis Reports</h2>
+                    <div class="section_subtitle"><p>Detailed emotion analysis from your live detection sessions</p></div>
+                </div>
+            </div>
+        </div>
+        
+        {% if summaries %}
+        <div class="row">
+            {% for summary in summaries %}
+            <div class="col-lg-12 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header" style="background: linear-gradient(135deg, #0891b2, #06b6d4); color: white;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="fa fa-video-camera"></i> 
+                                Session: {{ summary.cdate|date:"d M Y, h:i A" }}
+                            </h5>
+                            <span class="badge 
+                                {% if summary.stress_level == 'High' %}badge-danger{% elif summary.stress_level == 'Medium' %}badge-warning{% else %}badge-success{% endif %}"
+                                style="font-size: 16px; padding: 8px 16px;">
+                                {{ summary.stress_level }} Stress
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- One-Line Summary -->
+                        <div class="alert {% if summary.stress_level == 'High' %}alert-danger{% elif summary.stress_level == 'Medium' %}alert-warning{% else %}alert-success{% endif %} mb-4" style="border-left: 4px solid;">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h6 class="mb-0" style="font-weight: 600;">
+                                        <i class="fa fa-info-circle"></i> Quick Summary:
+                                        Session of {{ summary.session_duration }} captured {{ summary.total_captures }} images showing dominant 
+                                        <strong>{{ summary.dominant_emotion }}</strong> emotion with 
+                                        <strong>{{ summary.stress_level }}</strong> stress level ({{ summary.stress_percentage }}%)
+                                    </h6>
+                                </div>
+                                <div class="col-md-4 text-right">
+                                    <span class="badge 
+                                        {% if summary.stress_level == 'High' %}badge-danger{% elif summary.stress_level == 'Medium' %}badge-warning{% else %}badge-success{% endif %}"
+                                        style="font-size: 14px; padding: 8px 16px;">
+                                        {% if summary.stress_level == 'High' %}⚠️{% elif summary.stress_level == 'Medium' %}⚡{% else %}✓{% endif %}
+                                        {{ summary.stress_level }} Stress
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Key Metrics -->
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <div class="text-center p-3" style="background: #f0f9ff; border-radius: 8px;">
+                                    <h4 class="text-primary mb-1">{{ summary.total_captures }}</h4>
+                                    <small class="text-muted">Total Captures</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center p-3" style="background: #fef3c7; border-radius: 8px;">
+                                    <h4 class="text-warning mb-1">{{ summary.dominant_emotion }}</h4>
+                                    <small class="text-muted">Dominant Emotion</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center p-3" style="background: 
+                                    {% if summary.stress_level == 'High' %}#fee2e2{% elif summary.stress_level == 'Medium' %}#fef3c7{% else %}#dcfce7{% endif %}; 
+                                    border-radius: 8px;">
+                                    <h4 class="
+                                        {% if summary.stress_level == 'High' %}text-danger{% elif summary.stress_level == 'Medium' %}text-warning{% else %}text-success{% endif %} 
+                                        mb-1">{{ summary.stress_percentage }}%</h4>
+                                    <small class="text-muted">Stress Level</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center p-3" style="background: #f3f4f6; border-radius: 8px;">
+                                    <h4 class="text-dark mb-1">{{ summary.session_duration }}</h4>
+                                    <small class="text-muted">Duration</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Emotion Breakdown Chart -->
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <h6 class="font-weight-bold mb-3">
+                                    <i class="fa fa-pie-chart"></i> Emotion Distribution
+                                </h6>
+                                <div class="emotion-breakdown">
+                                    {% for emotion, data in summary.emotion_breakdown_data.items %}
+                                    <div class="emotion-bar mb-2">
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span class="font-weight-bold">{{ emotion }}</span>
+                                            <span class="text-muted">{{ data.count }} captures ({{ data.percentage }}%)</span>
+                                        </div>
+                                        <div class="progress" style="height: 25px;">
+                                            <div class="progress-bar 
+                                                {% if emotion == 'Angry' or emotion == 'Fearful' or emotion == 'Sad' or emotion == 'Disgusted' %}bg-danger
+                                                {% elif emotion == 'Happy' or emotion == 'Surprised' %}bg-success
+                                                {% else %}bg-info{% endif %}"
+                                                role="progressbar" 
+                                                style="width: {{ data.percentage }}%"
+                                                aria-valuenow="{{ data.percentage }}" 
+                                                aria-valuemin="0" 
+                                                aria-valuemax="100">
+                                                {{ data.percentage }}%
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Analysis Text -->
+                        <div class="alert 
+                            {% if summary.stress_level == 'High' %}alert-danger
+                            {% elif summary.stress_level == 'Medium' %}alert-warning
+                            {% else %}alert-success{% endif %}"
+                            style="border-left: 4px solid;">
+                            <h6 class="font-weight-bold mb-2">
+                                <i class="fa fa-analysis"></i> Analysis
+                            </h6>
+                            <div style="white-space: pre-line; line-height: 1.8;">{{ summary.analysis }}</div>
+                        </div>
+
+                        <!-- Captured Images Gallery -->
+                        {% if summary.captured_images %}
+                        <div class="mt-4">
+                            <h6 class="font-weight-bold mb-3">
+                                <i class="fa fa-images"></i> Captured Images ({{ summary.captured_images|length }})
+                            </h6>
+                            <div class="row">
+                                {% for image in summary.captured_images %}
+                                <div class="col-md-2 col-sm-3 col-4 mb-3">
+                                    <div class="image-card" style="position: relative;">
+                                        <img src="/media/{{ image.filename }}" 
+                                             alt="Capture" 
+                                             style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1);"
+                                             onclick="window.open('/media/{{ image.filename }}', '_blank')"
+                                             title="Click to view full size">
+                                        <div style="position: absolute; bottom: 5px; left: 5px; right: 5px; background: rgba(0,0,0,0.7); color: white; padding: 4px; border-radius: 4px; text-align: center; font-size: 10px;">
+                                            {{ image.emotion_only }}
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Session ID -->
+                        <div class="text-right mt-3">
+                            <small class="text-muted">Session ID: {{ summary.session_id }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <h4><i class="fa fa-info-circle"></i> No Session Summaries Yet</h4>
+                    <p>Complete a live detection session to see your emotion analysis report here.</p>
+                    <a href="{% url 'UserLiveCameDetect' %}" class="btn btn-primary">
+                        <i class="fa fa-video-camera"></i> Start Live Detection
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.card-header h5 {
+    font-size: 18px;
+}
+.emotion-bar {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px;
+}
+</style>
+{%endblock%}

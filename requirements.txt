@@ -1,0 +1,14 @@
+# Core Django framework
+Django==5.2.7
+
+# Machine Learning & Data Science
+emotion_recognition==1.0.2
+PyEmotion==1.0.0
+pandas==2.3.3
+scikit-learn==1.7.2
+matplotlib==3.10.7
+openpyxl==3.1.5
+
+# Note: PyEmotion will install torch, opencv-python, facenet-pytorch and their dependencies
+# Note: Pillow 10.2.0 is installed as dependency of PyEmotion (original requirement "pillow<7" 
+#       is incompatible with Python 3.12)

@@ -1,0 +1,258 @@
+{%extends 'base.html'%}
+{%load static%}
+
+{%block contents%}
+
+<!-- Hero Section -->
+<div class="home" style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%); padding: 90px 0; position: relative; overflow: hidden;">
+	<!-- Professional workplace image as background -->
+	<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1600&q=80') center/cover; opacity: 0.12;"></div>
+	<div class="container" style="position: relative; z-index: 2;">
+		<div class="row align-items-center">
+			<div class="col-lg-6">
+				<div class="hero_content" style="color: white;">
+					<div style="display: inline-block; background: rgba(255,255,255,0.18); padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 18px;">
+						<i class="fa fa-star" style="margin-right: 5px; color: #fbbf24;"></i>Made for IT Professionals
+					</div>
+					<h1 style="font-size: 44px; font-weight: 800; margin-bottom: 20px; line-height: 1.2; text-shadow: 0 2px 8px rgba(0,0,0,0.15); color: #1f2937;">
+						Stress Detection for IT Professionals
+					</h1>
+					<p style="font-size: 18px; margin-bottom: 28px; color: rgba(255,255,255,0.95); line-height: 1.7; font-weight: 400;">
+						Monitor and analyze mental well-being in real-time using advanced machine learning and facial emotion recognition technology. Help employees maintain a healthy work-life balance.
+					</p>
+					<div class="hero_buttons">
+						<a href="{%url 'UserRegister'%}" class="btn btn-lg" style="background: #f97316; color: white; padding: 14px 36px; border-radius: 8px; font-weight: 600; margin-right: 14px; margin-bottom: 12px; text-decoration: none; display: inline-block; transition: all 0.2s; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);">
+							<i class="fa fa-user-plus" style="margin-right: 7px;"></i>Get Started Free
+						</a>
+						<a href="{%url 'UserLogin'%}" class="btn btn-lg" style="background: rgba(255,255,255,0.15); color: white; padding: 14px 36px; border-radius: 8px; font-weight: 600; margin-right: 14px; margin-bottom: 12px; text-decoration: none; display: inline-block; transition: all 0.2s; backdrop-filter: blur(8px); border: 2px solid rgba(255,255,255,0.25);">
+							<i class="fa fa-sign-in" style="margin-right: 7px;"></i>User Sign In
+						</a>
+						<a href="{%url 'AdminLogin'%}" class="btn btn-lg" style="background: rgba(41, 37, 36, 0.85); color: white; padding: 14px 36px; border-radius: 8px; font-weight: 600; margin-bottom: 12px; text-decoration: none; display: inline-block; transition: all 0.2s; backdrop-filter: blur(8px); border: 2px solid rgba(255,255,255,0.15); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);">
+							<i class="fa fa-shield" style="margin-right: 7px;"></i>Admin Login
+						</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-6">
+				<div class="hero_image" style="text-align: center;">
+					<!-- Professional stress/workplace image -->
+					<img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Professional at work" style="max-width: 100%; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);">
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<style>
+		.hero_buttons a:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 6px 18px rgba(0,0,0,0.2) !important;
+		}
+		
+		.hero_buttons a:first-child:hover {
+			background: #ea580c;
+		}
+		
+		.hero_buttons a:nth-child(3):hover {
+			background: rgba(31, 41, 55, 0.95) !important;
+		}
+	</style>
+</div>
+
+<!-- Features Section -->
+<div class="features" style="padding: 70px 0; background: white;">
+	<div class="container">
+		<div class="row text-center mb-5">
+			<div class="col-12">
+				<h2 style="font-size: 36px; font-weight: 700; color: var(--dark-text); margin-bottom: 14px;">
+					Powerful Features
+				</h2>
+				<p style="font-size: 17px; color: var(--gray-text); max-width: 580px; margin: 0 auto;">
+					Our system combines cutting-edge AI with user-friendly design
+				</p>
+			</div>
+		</div>
+		
+		<div class="row">
+			<div class="col-lg-4 col-md-6 mb-4">
+				<div class="modern-card" style="text-align: center; height: 100%;">
+					<div style="width: 70px; height: 70px; background: linear-gradient(135deg, #0891b2, #06b6d4); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+						<i class="fa fa-video-camera" style="font-size: 32px; color: white;"></i>
+					</div>
+					<h4 style="font-size: 20px; font-weight: 700; color: var(--dark-text); margin-bottom: 10px;">
+						Real-Time Detection
+					</h4>
+					<p style="font-size: 14px; color: var(--gray-text); line-height: 1.6;">
+						Monitor stress levels in real-time using live webcam feed and advanced facial emotion recognition algorithms.
+					</p>
+				</div>
+			</div>
+			
+			<div class="col-lg-4 col-md-6 mb-4">
+				<div class="modern-card" style="text-align: center; height: 100%;">
+					<div style="width: 70px; height: 70px; background: linear-gradient(135deg, #f97316, #fb923c); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+						<i class="fa fa-bar-chart" style="font-size: 32px; color: white;"></i>
+					</div>
+					<h4 style="font-size: 20px; font-weight: 700; color: var(--dark-text); margin-bottom: 10px;">
+						ML Analysis
+					</h4>
+					<p style="font-size: 14px; color: var(--gray-text); line-height: 1.6;">
+						Utilize machine learning models including KNN, SVM, Decision Trees, and Neural Networks for accurate predictions.
+					</p>
+				</div>
+			</div>
+			
+			<div class="col-lg-4 col-md-6 mb-4">
+				<div class="modern-card" style="text-align: center; height: 100%;">
+					<div style="width: 70px; height: 70px; background: linear-gradient(135deg, #059669, #10b981); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+						<i class="fa fa-file-image-o" style="font-size: 32px; color: white;"></i>
+					</div>
+					<h4 style="font-size: 20px; font-weight: 700; color: var(--dark-text); margin-bottom: 10px;">
+						Image Analysis
+					</h4>
+					<p style="font-size: 14px; color: var(--gray-text); line-height: 1.6;">
+						Upload facial images for offline analysis and get detailed stress assessment reports instantly.
+					</p>
+				</div>
+			</div>
+			
+			<div class="col-lg-4 col-md-6 mb-4">
+				<div class="modern-card" style="text-align: center; height: 100%;">
+					<div style="width: 70px; height: 70px; background: linear-gradient(135deg, #7c3aed, #a78bfa); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+						<i class="fa fa-line-chart" style="font-size: 32px; color: white;"></i>
+					</div>
+					<h4 style="font-size: 20px; font-weight: 700; color: var(--dark-text); margin-bottom: 10px;">
+						Data Insights
+					</h4>
+					<p style="font-size: 14px; color: var(--gray-text); line-height: 1.6;">
+						Comprehensive analytics dashboard with visualizations, trends, and insights for administrators.
+					</p>
+				</div>
+			</div>
+			
+			<div class="col-lg-4 col-md-6 mb-4">
+				<div class="modern-card" style="text-align: center; height: 100%;">
+					<div style="width: 70px; height: 70px; background: linear-gradient(135deg, #dc2626, #ef4444); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+						<i class="fa fa-users" style="font-size: 32px; color: white;"></i>
+					</div>
+					<h4 style="font-size: 20px; font-weight: 700; color: var(--dark-text); margin-bottom: 10px;">
+						User Management
+					</h4>
+					<p style="font-size: 14px; color: var(--gray-text); line-height: 1.6;">
+						Secure user authentication, profile management, and role-based access control system.
+					</p>
+				</div>
+			</div>
+			
+			<div class="col-lg-4 col-md-6 mb-4">
+				<div class="modern-card" style="text-align: center; height: 100%;">
+					<div style="width: 70px; height: 70px; background: linear-gradient(135deg, #eab308, #fbbf24); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+						<i class="fa fa-shield" style="font-size: 32px; color: white;"></i>
+					</div>
+					<h4 style="font-size: 20px; font-weight: 700; color: var(--dark-text); margin-bottom: 10px;">
+						Secure & Private
+					</h4>
+					<p style="font-size: 14px; color: var(--gray-text); line-height: 1.6;">
+						Your data is encrypted and secure. We prioritize user privacy and comply with data protection standards.
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- How It Works Section -->
+<div class="how_it_works" style="padding: 70px 0; background: var(--light-bg);">
+	<div class="container">
+		<div class="row text-center mb-5">
+			<div class="col-12">
+				<h2 style="font-size: 36px; font-weight: 700; color: var(--dark-text); margin-bottom: 14px;">
+					How It Works
+				</h2>
+				<p style="font-size: 17px; color: var(--gray-text);">
+					Simple 4-step process to get started
+				</p>
+			</div>
+		</div>
+		
+		<div class="row">
+			<div class="col-lg-3 col-md-6 mb-4">
+				<div style="text-align: center;">
+					<div style="width: 55px; height: 55px; background: linear-gradient(135deg, #0891b2, #06b6d4); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; color: white; font-size: 22px; font-weight: 700;">
+						1
+					</div>
+					<h5 style="font-size: 17px; font-weight: 600; color: var(--dark-text); margin-bottom: 10px;">
+						Register
+					</h5>
+					<p style="font-size: 13px; color: var(--gray-text);">
+						Create your account with basic information
+					</p>
+				</div>
+			</div>
+			
+			<div class="col-lg-3 col-md-6 mb-4">
+				<div style="text-align: center;">
+					<div style="width: 55px; height: 55px; background: linear-gradient(135deg, #f97316, #fb923c); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; color: white; font-size: 22px; font-weight: 700;">
+						2
+					</div>
+					<h5 style="font-size: 17px; font-weight: 600; color: var(--dark-text); margin-bottom: 10px;">
+						Login
+					</h5>
+					<p style="font-size: 13px; color: var(--gray-text);">
+						Access your personalized dashboard
+					</p>
+				</div>
+			</div>
+			
+			<div class="col-lg-3 col-md-6 mb-4">
+				<div style="text-align: center;">
+					<div style="width: 55px; height: 55px; background: linear-gradient(135deg, #059669, #10b981); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; color: white; font-size: 22px; font-weight: 700;">
+						3
+					</div>
+					<h5 style="font-size: 17px; font-weight: 600; color: var(--dark-text); margin-bottom: 10px;">
+						Capture
+					</h5>
+					<p style="font-size: 13px; color: var(--gray-text);">
+						Use webcam or upload images for analysis
+					</p>
+				</div>
+			</div>
+			
+			<div class="col-lg-3 col-md-6 mb-4">
+				<div style="text-align: center;">
+					<div style="width: 55px; height: 55px; background: linear-gradient(135deg, #7c3aed, #a78bfa); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; color: white; font-size: 22px; font-weight: 700;">
+						4
+					</div>
+					<h5 style="font-size: 17px; font-weight: 600; color: var(--dark-text); margin-bottom: 10px;">
+						Analyze
+					</h5>
+					<p style="font-size: 13px; color: var(--gray-text);">
+						Get instant stress level assessment
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta_section" style="padding: 70px 0; background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%); position: relative; overflow: hidden;">
+	<!-- Team collaboration image as background -->
+	<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80') center/cover; opacity: 0.1;"></div>
+	<div class="container" style="position: relative; z-index: 2;">
+		<div class="row text-center">
+			<div class="col-12">
+				<h2 style="font-size: 38px; font-weight: 700; color: white; margin-bottom: 18px;">
+					Ready to Monitor Your Well-Being?
+				</h2>
+				<p style="font-size: 18px; color: rgba(255,255,255,0.9); margin-bottom: 28px;">
+					Join our platform and take control of your mental health today
+				</p>
+				<a href="{%url 'UserRegister'%}" class="btn btn-lg" style="background: #f97316; color: white; padding: 15px 44px; border-radius: 8px; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.2s; box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4); font-size: 17px;">
+					<i class="fa fa-rocket" style="margin-right: 8px;"></i>Get Started Now
+				</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+{%endblock%}

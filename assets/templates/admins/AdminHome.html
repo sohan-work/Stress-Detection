@@ -1,0 +1,167 @@
+{%extends 'admins/adminbase.html'%}
+{%load static%}
+
+{%block contents%}
+
+<div class="page-content">
+	<!-- Welcome Section -->
+	<div style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%); border-radius: 16px; padding: 48px; margin-bottom: 32px; position: relative; overflow: hidden;">
+		<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80') center/cover; opacity: 0.12;"></div>
+		<div style="position: relative; z-index: 2;">
+			<h1 style="color: white; font-size: 42px; font-weight: 800; margin-bottom: 16px;">
+				<i class="fa fa-shield" style="margin-right: 12px;"></i>Welcome to Admin Dashboard
+			</h1>
+			<p style="color: rgba(255,255,255,0.95); font-size: 18px; max-width: 800px; line-height: 1.7; margin: 0;">
+				Monitor and manage stress detection for IT professionals. View real-time analytics, manage users, and analyze stress patterns using advanced machine learning algorithms.
+			</p>
+		</div>
+	</div>
+
+	<!-- Stats Grid -->
+	<div class="stats-grid">
+		<div class="stat-card" style="border-left-color: #0891b2;">
+			<div class="icon" style="background: linear-gradient(135deg, #0891b2, #06b6d4); color: white;">
+				<i class="fa fa-users"></i>
+			</div>
+			<h3>{{ total_users|default:"0" }}</h3>
+			<p>Total Registered Users</p>
+		</div>
+		
+		<div class="stat-card" style="border-left-color: #059669;">
+			<div class="icon" style="background: linear-gradient(135deg, #059669, #10b981); color: white;">
+				<i class="fa fa-check-circle"></i>
+			</div>
+			<h3>{{ active_users|default:"0" }}</h3>
+			<p>Active Users</p>
+		</div>
+		
+		<div class="stat-card" style="border-left-color: #f97316;">
+			<div class="icon" style="background: linear-gradient(135deg, #f97316, #fb923c); color: white;">
+				<i class="fa fa-file-image-o"></i>
+			</div>
+			<h3>{{ total_analysis|default:"0" }}</h3>
+			<p>Total Analyses</p>
+		</div>
+		
+		<div class="stat-card" style="border-left-color: #7c3aed;">
+			<div class="icon" style="background: linear-gradient(135deg, #7c3aed, #a78bfa); color: white;">
+				<i class="fa fa-line-chart"></i>
+			</div>
+			<h3>100%</h3>
+			<p>System Performance</p>
+		</div>
+	</div>
+
+	<!-- About System Section -->
+	<div class="modern-table-container" style="margin-bottom: 32px;">
+		<div style="padding: 32px;">
+			<h2 style="color: #1e293b; font-size: 28px; font-weight: 700; margin-bottom: 20px;">
+				<i class="fa fa-info-circle" style="color: #0891b2; margin-right: 12px;"></i>
+				About Stress Detection System
+			</h2>
+			
+			<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;">
+				<div>
+					<p style="color: #475569; font-size: 16px; line-height: 1.8; margin-bottom: 20px;">
+						Our system is designed to detect stress in IT professionals using cutting-edge <strong>Image Processing</strong> and <strong>Machine Learning</strong> techniques. This advanced platform goes beyond traditional stress detection methods by offering:
+					</p>
+					
+					<div style="background: #f0fdfa; border-left: 4px solid #14b8a6; padding: 16px; border-radius: 8px; margin-bottom: 16px;">
+						<h4 style="color: #0f766e; font-size: 16px; font-weight: 600; margin-bottom: 8px;">
+							<i class="fa fa-video-camera"></i> Real-Time Detection
+						</h4>
+						<p style="color: #134e4a; margin: 0; font-size: 14px;">
+							Live webcam monitoring for instant stress level assessment
+						</p>
+					</div>
+					
+					<div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 16px; border-radius: 8px; margin-bottom: 16px;">
+						<h4 style="color: #92400e; font-size: 16px; font-weight: 600; margin-bottom: 8px;">
+							<i class="fa fa-bar-chart"></i> Periodic Analysis
+						</h4>
+						<p style="color: #78350f; margin: 0; font-size: 14px;">
+							Regular monitoring of employee mental and physical stress levels
+						</p>
+					</div>
+					
+					<div style="background: #e0f2fe; border-left: 4px solid #0891b2; padding: 16px; border-radius: 8px;">
+						<h4 style="color: #075985; font-size: 16px; font-weight: 600; margin-bottom: 8px;">
+							<i class="fa fa-heartbeat"></i> Wellness Management
+						</h4>
+						<p style="color: #0c4a6e; margin: 0; font-size: 14px;">
+							Comprehensive stress management recommendations and remedies
+						</p>
+					</div>
+				</div>
+				
+				<div>
+					<img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=600&q=80" alt="Team collaboration" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
+				</div>
+			</div>
+			
+			<div style="margin-top: 32px; padding: 24px; background: linear-gradient(135deg, #f8fafc, #e2e8f0); border-radius: 12px;">
+				<h4 style="color: #1e293b; font-size: 18px; font-weight: 600; margin-bottom: 16px;">
+					<i class="fa fa-bullseye"></i> Our Mission
+				</h4>
+				<p style="color: #475569; font-size: 15px; line-height: 1.7; margin: 0;">
+					To create a <strong>healthy and spontaneous working environment</strong> for IT professionals by actively managing stress levels. We help organizations get the best out of their employees while ensuring their mental well-being during working hours through data-driven insights and actionable recommendations.
+				</p>
+			</div>
+		</div>
+	</div>
+
+	<!-- Quick Actions -->
+	<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+		<a href="{%url 'ViewRegisteredUsers'%}" style="text-decoration: none;">
+			<div style="background: white; padding: 24px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: all 0.3s; cursor: pointer;">
+				<div style="display: flex; align-items: center; gap: 16px;">
+					<div style="width: 56px; height: 56px; background: linear-gradient(135deg, #0891b2, #06b6d4); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+						<i class="fa fa-users"></i>
+					</div>
+					<div>
+						<h3 style="color: #1e293b; font-size: 18px; font-weight: 600; margin: 0 0 4px 0;">Manage Users</h3>
+						<p style="color: #64748b; font-size: 13px; margin: 0;">View and activate users</p>
+					</div>
+				</div>
+			</div>
+		</a>
+		
+		<a href="{%url 'AdminStressDetected'%}" style="text-decoration: none;">
+			<div style="background: white; padding: 24px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: all 0.3s; cursor: pointer;">
+				<div style="display: flex; align-items: center; gap: 16px;">
+					<div style="width: 56px; height: 56px; background: linear-gradient(135deg, #f97316, #fb923c); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+						<i class="fa fa-file-image-o"></i>
+					</div>
+					<div>
+						<h3 style="color: #1e293b; font-size: 18px; font-weight: 600; margin: 0 0 4px 0;">View Detections</h3>
+						<p style="color: #64748b; font-size: 13px; margin: 0;">All stress analyses</p>
+					</div>
+				</div>
+			</div>
+		</a>
+		
+		<a href="{%url 'AdminKNNResults'%}" style="text-decoration: none;">
+			<div style="background: white; padding: 24px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: all 0.3s; cursor: pointer;">
+				<div style="display: flex; align-items: center; gap: 16px;">
+					<div style="width: 56px; height: 56px; background: linear-gradient(135deg, #7c3aed, #a78bfa); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+						<i class="fa fa-bar-chart"></i>
+					</div>
+					<div>
+						<h3 style="color: #1e293b; font-size: 18px; font-weight: 600; margin: 0 0 4px 0;">KNN Analytics</h3>
+						<p style="color: #64748b; font-size: 13px; margin: 0;">View ML performance</p>
+					</div>
+				</div>
+			</div>
+		</a>
+	</div>
+</div>
+
+<style>
+	.stats-grid > div:hover,
+	.page-content > div > a > div:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 8px 24px rgba(0,0,0,0.15) !important;
+	}
+</style>
+
+{%endblock%}

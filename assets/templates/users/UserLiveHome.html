@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Stress Detection</title>
+    <!-- Optional: simple styling via Bootstrap CDN -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            background: #f3f4f6;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .card-main {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            margin-top: 40px;
+        }
+        #video-stream {
+            max-width: 100%;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+	<div class="d-flex justify-content-between align-items-center mt-3 mb-3">
+        <div class="fw-bold fs-4">Stress Detection</div>
+        <div>
+            <a href="{% url 'UserHome' %}" class="btn btn-outline-secondary me-2">
+                <i class="fa fa-home"></i> Home
+            </a>
+            <a href="{% url 'UserSessionSummaries' %}" class="btn btn-outline-info">
+                <i class="fa fa-chart-bar"></i> My Reports
+            </a>
+        </div>
+    </div>
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-10">
+            <div class="card-main">
+                <h2 class="mb-2">
+                    <i class="fa fa-video me-2"></i>Live Stress Detection
+                </h2>
+                <p class="text-muted mb-3">
+                    Click the button below. The system will analyze your face for
+                    <strong>20 seconds</strong> and then show a summary report.
+                    The video stays on this page and <strong>no images are saved</strong>
+                    to the server.
+                </p>
+
+                {% if message %}
+                <div class="alert alert-info py-2">
+                    {{ message }}
+                </div>
+                {% endif %}
+
+                <div class="text-center mb-3">
+                    <button id="start-btn"
+                            class="btn btn-primary btn-lg px-4">
+                        <i class="fa fa-play"></i> Start 20s Capture
+                    </button>
+                </div>
+
+                <div class="text-center mb-2">
+                    <img id="video-stream"
+                         src=""
+                         alt="Live video will appear here"
+                         style="display:none;">
+                </div>
+
+                <div id="timer"
+                     class="text-center fw-semibold"
+                     style="display:none;">
+                    <!-- countdown text will appear here -->
+                </div>
+
+                <div id="report"
+                     class="mt-4"
+                     style="display:none;">
+                    <!-- report HTML injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // session_id comes from Django context set in UserLiveCameDetect view
+    const sessionId = "{{ session_id|default_if_none:'' }}";
+    const startBtn = document.getElementById("start-btn");
+    const videoImg = document.getElementById("video-stream");
+    const reportDiv = document.getElementById("report");
+    const timerDiv = document.getElementById("timer");
+    const DURATION = 20;
+
+    let hasRunOnce = false;
+    let timerId = null;
+
+    function startCapture() {
+        // After first full run, reload /live/ to create a fresh session_id
+        if (hasRunOnce) {
+            window.location.href = "{% url 'UserLiveCameDetect' %}";
+            return;
+        }
+        hasRunOnce = true;
+
+        startBtn.disabled = true;
+        startBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Capturing...';
+
+        // Start video stream; add cache-buster query to force restart
+        const baseUrl = "{% url 'video_feed' session_id='SESSION' %}".replace("SESSION", sessionId);
+        videoImg.src = baseUrl + "?t=" + new Date().getTime();
+        videoImg.style.display = "block";
+
+        // Countdown timer
+        let remaining = DURATION;
+        timerDiv.style.display = "block";
+        timerDiv.textContent = "Time left: " + remaining + "s";
+
+        timerId = setInterval(() => {
+            remaining -= 1;
+            if (remaining <= 0) {
+                clearInterval(timerId);
+                timerDiv.textContent = "Processing report...";
+                fetchReport();
+            } else {
+                timerDiv.textContent = "Time left: " + remaining + "s";
+            }
+        }, 1000);
+    }
+
+    function fetchReport() {
+        const url = "{% url 'live_report' session_id='SESSION' %}".replace("SESSION", sessionId);
+
+        fetch(url)
+            .then(r => r.json())
+            .then(data => {
+                if (!data.ready) {
+                    // backend still generating; retry shortly
+                    setTimeout(fetchReport, 1000);
+                    return;
+                }
+
+                // Stop showing stream
+                videoImg.src = "";
+                videoImg.style.display = "none";
+                timerDiv.style.display = "none";
+
+                const percentages = data.percentages || {};
+                let rows = "";
+                Object.keys(percentages).forEach(k => {
+                    rows += `
+                        <tr>
+                            <td>${k}</td>
+                            <td>${percentages[k]}%</td>
+                        </tr>`;
+                });
+
+                const sessionTime = data.start_time ? data.start_time : "N/A";
+
+                reportDiv.style.display = "block";
+                reportDiv.innerHTML = `
+                    <h4 class="fw-bold mb-2">
+                        <i class="fa fa-pie-chart me-1"></i>
+                        Session Report (${data.duration}s)
+                    </h4>
+                    <p class="mb-1">
+                        Session time: <strong>${sessionTime}</strong>
+                    </p>
+                    <p class="mb-3">
+                        Dominant emotion: <strong>${data.dominant_emotion}</strong>
+                    </p>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Emotion</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rows}
+                        </tbody>
+                    </table>
+                    <p class="text-muted" style="font-size: 13px;">
+                        Note: Images are processed in memory only and are not stored on the server.
+                    </p>
+                `;
+
+                startBtn.disabled = false;
+                startBtn.innerHTML = '<i class="fa fa-rotate-right"></i> Run Again';
+            })
+            .catch(err => {
+                console.error(err);
+                timerDiv.style.display = "none";
+                reportDiv.style.display = "block";
+                reportDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <strong>Error:</strong> Could not generate report. Please check your camera and try again.
+                    </div>
+                `;
+                startBtn.disabled = false;
+                startBtn.innerHTML = '<i class="fa fa-play"></i> Start 20s Capture';
+                hasRunOnce = false;
+            });
+    }
+
+    if (startBtn) {
+        startBtn.addEventListener("click", startCapture);
+    }
+</script>
+</body>
+</html>

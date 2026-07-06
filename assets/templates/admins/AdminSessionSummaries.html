@@ -1,0 +1,241 @@
+{%extends 'admins/adminbase.html'%}
+{%load static%}
+
+{%block contents%}
+<div class="page-content">
+    <div class="container-fluid">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="mb-2">📊 Live Session Analysis Reports</h2>
+                <p class="text-muted">Comprehensive emotion and stress analysis from all user sessions</p>
+            </div>
+        </div>
+        
+        {% if summaries %}
+        <!-- Summary Statistics -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="icon" style="background: #dbeafe; color: #1e40af;">
+                        <i class="fa fa-users"></i>
+                    </div>
+                    <h3>{{ summaries|length }}</h3>
+                    <p>Total Sessions</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card" style="border-left-color: #dc2626;">
+                    <div class="icon" style="background: #fee2e2; color: #dc2626;">
+                        <i class="fa fa-warning"></i>
+                    </div>
+                    <h3>{% for s in summaries %}{% if s.stress_level == 'High' %}1{% endif %}{% endfor %}</h3>
+                    <p>High Stress</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card" style="border-left-color: #f59e0b;">
+                    <div class="icon" style="background: #fef3c7; color: #f59e0b;">
+                        <i class="fa fa-exclamation"></i>
+                    </div>
+                    <h3>{% for s in summaries %}{% if s.stress_level == 'Medium' %}1{% endif %}{% endfor %}</h3>
+                    <p>Medium Stress</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card" style="border-left-color: #059669;">
+                    <div class="icon" style="background: #dcfce7; color: #059669;">
+                        <i class="fa fa-check-circle"></i>
+                    </div>
+                    <h3>{% for s in summaries %}{% if s.stress_level == 'Low' %}1{% endif %}{% endfor %}</h3>
+                    <p>Low Stress</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Session List -->
+        {% for summary in summaries %}
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-sm" style="border-radius: 12px; overflow: hidden; border: none;">
+                    <!-- Header -->
+                    <div class="card-header" style="
+                        background: {% if summary.stress_level == 'High' %}linear-gradient(135deg, #dc2626, #ef4444)
+                        {% elif summary.stress_level == 'Medium' %}linear-gradient(135deg, #f59e0b, #fbbf24)
+                        {% else %}linear-gradient(135deg, #059669, #10b981){% endif %};
+                        color: white; padding: 20px;">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h5 class="mb-1" style="font-weight: 600;">
+                                    <i class="fa fa-user"></i> {{ summary.username }}
+                                </h5>
+                                <div style="opacity: 0.9; font-size: 14px;">
+                                    <i class="fa fa-envelope"></i> {{ summary.email }} | 
+                                    <i class="fa fa-id-badge"></i> {{ summary.loginid }} |
+                                    <i class="fa fa-clock-o"></i> {{ summary.cdate|date:"d M Y, h:i A" }}
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-right">
+                                <span style="background: rgba(255,255,255,0.3); padding: 10px 20px; border-radius: 20px; font-size: 18px; font-weight: 600;">
+                                    {{ summary.stress_level }} STRESS
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="card-body" style="padding: 24px;">
+                        <!-- One-Line Executive Summary -->
+                        <div class="alert {% if summary.stress_level == 'High' %}alert-danger{% elif summary.stress_level == 'Medium' %}alert-warning{% else %}alert-success{% endif %} mb-4" style="border-left: 4px solid; font-size: 15px;">
+                            <strong><i class="fa fa-clipboard"></i> Executive Summary:</strong> 
+                            Employee {{ summary.username }} completed a {{ summary.session_duration }} detection session with {{ summary.total_captures }} captures. 
+                            Analysis shows <strong>{{ summary.dominant_emotion }}</strong> as dominant emotion with 
+                            <strong style="font-size: 16px;">{{ summary.stress_level|upper }} STRESS ({{ summary.stress_percentage }}%)</strong>
+                            {% if summary.stress_level == 'High' %}
+                            - <span style="color: #dc2626; font-weight: 600;">⚠️ IMMEDIATE ATTENTION REQUIRED</span>
+                            {% elif summary.stress_level == 'Medium' %}
+                            - <span style="color: #f59e0b; font-weight: 600;">⚡ MONITORING RECOMMENDED</span>
+                            {% else %}
+                            - <span style="color: #059669; font-weight: 600;">✓ EMPLOYEE DOING WELL</span>
+                            {% endif %}
+                        </div>
+
+                        <!-- Metrics Grid -->
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <div class="metric-card">
+                                    <h4>Total Captures</h4>
+                                    <div class="value">{{ summary.total_captures }}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="metric-card">
+                                    <h4>Dominant Emotion</h4>
+                                    <div class="value" style="font-size: 24px; color: #0891b2;">
+                                        {{ summary.dominant_emotion }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="metric-card">
+                                    <h4>Stress Percentage</h4>
+                                    <div class="value {% if summary.stress_level == 'High' %}danger{% elif summary.stress_level == 'Medium' %}warning{% else %}success{% endif %}">
+                                        {{ summary.stress_percentage }}%
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="metric-card">
+                                    <h4>Session Duration</h4>
+                                    <div class="value" style="font-size: 24px; color: #64748b;">
+                                        {{ summary.session_duration }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Emotion Breakdown -->
+                        <div class="mb-4">
+                            <h6 style="font-weight: 600; margin-bottom: 16px;">
+                                <i class="fa fa-pie-chart"></i> Emotion Distribution
+                            </h6>
+                            {% for emotion, data in summary.emotion_breakdown_data.items %}
+                            <div class="mb-3" style="background: #f8fafc; padding: 12px; border-radius: 8px;">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span style="font-weight: 600;">{{ emotion }}</span>
+                                    <span style="color: #64748b;">{{ data.count }} captures ({{ data.percentage }}%)</span>
+                                </div>
+                                <div class="progress" style="height: 24px; border-radius: 12px;">
+                                    <div class="progress-bar" 
+                                        style="background: {% if emotion == 'Angry' or emotion == 'Fearful' or emotion == 'Sad' or emotion == 'Disgusted' %}#dc2626
+                                        {% elif emotion == 'Happy' or emotion == 'Surprised' %}#059669
+                                        {% else %}#0891b2{% endif %}; width: {{ data.percentage }}%;"
+                                        role="progressbar">
+                                        <span style="font-weight: 600; padding: 0 8px;">{{ data.percentage }}%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Detailed Analysis -->
+                        <div class="alert" style="
+                            background: {% if summary.stress_level == 'High' %}#fee2e2; border-left: 4px solid #dc2626; color: #7f1d1d;
+                            {% elif summary.stress_level == 'Medium' %}#fef3c7; border-left: 4px solid #f59e0b; color: #78350f;
+                            {% else %}#dcfce7; border-left: 4px solid #059669; color: #14532d;{% endif %}
+                            border-radius: 8px; padding: 20px;">
+                            <h6 style="font-weight: 700; margin-bottom: 12px;">
+                                <i class="fa fa-file-text-o"></i> Detailed Analysis & Recommendations
+                            </h6>
+                            <div style="white-space: pre-line; line-height: 1.9; font-size: 14px;">{{ summary.analysis }}</div>
+                        </div>
+
+                        <!-- Captured Images Gallery -->
+                        {% if summary.captured_images %}
+                        <div class="mt-4" style="background: #f8fafc; padding: 20px; border-radius: 8px;">
+                            <h6 style="font-weight: 600; margin-bottom: 16px;">
+                                <i class="fa fa-images"></i> Session Captures ({{ summary.captured_images|length }} images)
+                            </h6>
+                            <div class="row">
+                                {% for image in summary.captured_images %}
+                                <div class="col-lg-2 col-md-3 col-sm-4 col-6 mb-3">
+                                    <div style="position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s;"
+                                         onmouseover="this.style.transform='scale(1.05)'" 
+                                         onmouseout="this.style.transform='scale(1)'">
+                                        <img src="/media/{{ image.filename }}" 
+                                             alt="Capture" 
+                                             style="width: 100%; height: 140px; object-fit: cover; cursor: pointer; display: block;"
+                                             onclick="window.open('/media/{{ image.filename }}', '_blank')"
+                                             title="Click to view full size - {{ image.cdate|date:'h:i:s A' }}">
+                                        <div style="position: absolute; top: 0; left: 0; right: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, transparent 100%); padding: 6px 8px;">
+                                            <small style="color: white; font-size: 10px; font-weight: 500;">
+                                                <i class="fa fa-clock-o"></i> {{ image.cdate|date:"h:i A" }}
+                                            </small>
+                                        </div>
+                                        <div style="position: absolute; bottom: 0; left: 0; right: 0; background: 
+                                            {% if 'Angry' in image.emotion_only or 'Fearful' in image.emotion_only or 'Sad' in image.emotion_only or 'Disgusted' in image.emotion_only %}rgba(220, 38, 38, 0.9)
+                                            {% elif 'Happy' in image.emotion_only or 'Surprised' in image.emotion_only %}rgba(5, 150, 105, 0.9)
+                                            {% else %}rgba(8, 145, 178, 0.9){% endif %};
+                                            color: white; padding: 6px 8px; text-align: center;">
+                                            <small style="font-size: 11px; font-weight: 600;">
+                                                {{ image.emotion_only }}
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Footer -->
+                        <div class="text-right mt-3">
+                            <small style="color: #94a3b8;">
+                                <i class="fa fa-fingerprint"></i> Session ID: {{ summary.session_id }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% else %}
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-info text-center" style="padding: 40px;">
+                    <i class="fa fa-info-circle" style="font-size: 48px; color: #0891b2; margin-bottom: 16px;"></i>
+                    <h4>No Session Summaries Available</h4>
+                    <p>Session analysis reports will appear here after users complete live detection sessions.</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.card {
+    border: none;
+}
+</style>
+{%endblock%}

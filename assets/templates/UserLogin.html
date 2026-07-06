@@ -1,0 +1,80 @@
+{%extends 'base.html'%}
+{%load static%}
+
+{%block contents%}
+
+<div class="login-section" style="padding: 80px 0; min-height: 80vh; display: flex; align-items: center; background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%); position: relative;">
+	<!-- Professional office workspace background -->
+	<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1600&q=80') center/cover; opacity: 0.08;"></div>
+	<div class="container" style="position: relative; z-index: 2;">
+		<div class="row justify-content-center">
+			<div class="col-lg-5 col-md-7">
+				<div class="modern-card" style="padding: 3rem;">
+					<div class="text-center mb-4">
+						<div style="width: 75px; height: 75px; background: linear-gradient(135deg, #0891b2, #06b6d4); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 22px;">
+							<i class="fa fa-user" style="font-size: 34px; color: white;"></i>
+						</div>
+						<h2 style="font-size: 30px; font-weight: 700; color: var(--dark-text); margin-bottom: 7px;">
+							User Login
+						</h2>
+						<p style="font-size: 15px; color: var(--gray-text);">
+							Welcome back! Please login to your account
+						</p>
+					</div>
+					
+					{% if messages %}
+					<div class="alert alert-modern" style="background: #d1fae5; color: #065f46; margin-bottom: 24px;">
+						{% for message in messages %}
+						<i class="fa fa-check-circle" style="margin-right: 8px;"></i>{{ message }}
+						{% endfor %}
+					</div>
+					{% endif %}
+					
+					<form action="{%url 'UserLoginCheck'%}" method="POST">
+						{% csrf_token %}
+						<div class="form-group" style="margin-bottom: 20px;">
+							<label style="font-weight: 600; color: var(--dark-text); margin-bottom: 8px; display: block;">
+								<i class="fa fa-envelope" style="margin-right: 6px; color: var(--primary-color);"></i>Username / Email
+							</label>
+							<input type="text" class="modern-input" name="loginname" required placeholder="Enter your username" style="width: 100%;">
+						</div>
+						
+						<div class="form-group" style="margin-bottom: 24px;">
+							<label style="font-weight: 600; color: var(--dark-text); margin-bottom: 8px; display: block;">
+								<i class="fa fa-lock" style="margin-right: 6px; color: var(--primary-color);"></i>Password
+							</label>
+							<input type="password" class="modern-input" name="pswd" required placeholder="Enter your password" style="width: 100%;">
+						</div>
+						
+						<div class="form-group" style="margin-bottom: 24px;">
+							<div style="display: flex; justify-content: space-between; align-items: center;">
+								<label style="display: flex; align-items: center; color: var(--gray-text); font-size: 14px; cursor: pointer;">
+									<input type="checkbox" style="margin-right: 8px;">
+									Remember me
+								</label>
+								<a href="#" style="color: var(--primary-color); text-decoration: none; font-size: 14px; font-weight: 500;">
+									Forgot password?
+								</a>
+							</div>
+						</div>
+						
+						<button type="submit" class="btn-modern btn-modern-primary" style="width: 100%; margin-bottom: 20px;">
+							<i class="fa fa-sign-in" style="margin-right: 8px;"></i>Login to Dashboard
+						</button>
+						
+						<div class="text-center">
+							<p style="color: var(--gray-text); font-size: 15px; margin: 0;">
+								Don't have an account? 
+								<a href="{%url 'UserRegister'%}" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
+									Create Account
+								</a>
+							</p>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{%endblock%}

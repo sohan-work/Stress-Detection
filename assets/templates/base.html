@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+<head>
+<title>Stress Detection System | IT Employee Mental Health</title>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="description" content="AI-powered stress detection and mental health monitoring system for IT professionals">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="{%static 'styles/bootstrap4/bootstrap.min.css'%}">
+<link href="{%static 'plugins/font-awesome-4.7.0/css/font-awesome.min.css'%}" rel="stylesheet" type="text/css">
+<link rel="stylesheet" type="text/css" href="{%static 'plugins/OwlCarousel2-2.2.1/owl.carousel.css'%}">
+<link rel="stylesheet" type="text/css" href="{%static 'plugins/OwlCarousel2-2.2.1/owl.theme.default.css'%}">
+<link rel="stylesheet" type="text/css" href="{%static 'plugins/OwlCarousel2-2.2.1/animate.css'%}">
+<link rel="stylesheet" type="text/css" href="{%static 'styles/main_styles.css'%}">
+<link rel="stylesheet" type="text/css" href="{%static 'styles/responsive.css'%}">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+	:root {
+		--primary-color: #0891b2;
+		--primary-dark: #0e7490;
+		--secondary-color: #f97316;
+		--success-color: #059669;
+		--danger-color: #dc2626;
+		--warning-color: #f59e0b;
+		--info-color: #06b6d4;
+		--light-bg: #fafaf9;
+		--dark-text: #292524;
+		--gray-text: #78716c;
+		--border-color: #e7e5e4;
+		--shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+		--shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.08);
+		--shadow-lg: 0 12px 20px -5px rgba(0, 0, 0, 0.15), 0 4px 8px -2px rgba(0, 0, 0, 0.08);
+		--shadow-xl: 0 24px 32px -8px rgba(0, 0, 0, 0.18), 0 10px 12px -5px rgba(0, 0, 0, 0.08);
+	}
+	
+	* {
+		font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	}
+	
+	body {
+		background: var(--light-bg);
+		color: var(--dark-text);
+		line-height: 1.6;
+	}
+	
+	/* Modern Card Styles */
+	.modern-card {
+		background: white;
+		border-radius: 16px;
+		box-shadow: var(--shadow-md);
+		padding: 2rem;
+		margin-bottom: 2rem;
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+	}
+	
+	.modern-card:hover {
+		transform: translateY(-4px);
+		box-shadow: var(--shadow-xl);
+	}
+	
+	/* Modern Button Styles */
+	.btn-modern {
+		padding: 12px 28px;
+		border-radius: 10px;
+		font-weight: 600;
+		font-size: 15px;
+		transition: all 0.3s ease;
+		border: none;
+		text-transform: none;
+		letter-spacing: 0;
+	}
+	
+	.btn-modern-primary {
+		background: linear-gradient(135deg, var(--primary-color), #06b6d4);
+		color: white;
+		box-shadow: 0 3px 12px rgba(8, 145, 178, 0.25);
+	}
+	
+	.btn-modern-primary:hover {
+		background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+		box-shadow: 0 5px 18px rgba(8, 145, 178, 0.35);
+		transform: translateY(-2px);
+		color: white;
+	}
+	
+	/* Modern Form Styles */
+	.modern-input {
+		padding: 14px 18px;
+		border: 2px solid var(--border-color);
+		border-radius: 10px;
+		font-size: 15px;
+		transition: all 0.3s ease;
+		background: white;
+	}
+	
+	.modern-input:focus {
+		border-color: var(--primary-color);
+		box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+		outline: none;
+	}
+	
+	/* Badge Styles */
+	.badge-modern {
+		padding: 6px 14px;
+		border-radius: 20px;
+		font-weight: 600;
+		font-size: 13px;
+	}
+	
+	/* Alert Styles */
+	.alert-modern {
+		border-radius: 12px;
+		border: none;
+		padding: 16px 20px;
+		font-weight: 500;
+		box-shadow: var(--shadow-sm);
+	}
+</style>
+</head>
+<body>
+
+<div class="super_container">
+
+	<!-- Header -->
+
+	<header class="header" style="background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);">
+
+		<!-- Header Content -->
+		<div class="header_container">
+			<div class="container">
+				<div class="row">
+					<div class="col">
+						<div class="header_content d-flex flex-row align-items-center justify-content-start">
+							<div class="logo_container">
+								<a href="{%url 'index'%}">
+									<div class="logo_text" style="font-size: 23px; font-weight: 700; color: #1f2937; text-shadow: 0 2px 4px rgba(255,255,255,0.8); background: rgba(255,255,255,0.95); padding: 8px 20px; border-radius: 8px;">
+										<i class="fa fa-heartbeat" style="margin-right: 10px; color: #0891b2;"></i>Stress Detection System
+									</div>
+								</a>
+							</div>
+							<nav class="main_nav_contaner ml-auto">
+								<ul class="main_nav" style="margin-bottom: 0;">
+									<li><a href="{%url 'index'%}" style="color: white; font-weight: 500; padding: 10px 18px; border-radius: 6px; transition: all 0.2s;">
+										<i class="fa fa-home" style="margin-right: 6px;"></i>Home</a></li>
+									<li><a href="{%url 'UserLogin'%}" style="color: white; font-weight: 500; padding: 10px 18px; border-radius: 6px; transition: all 0.2s;">
+										<i class="fa fa-user" style="margin-right: 6px;"></i>User Portal</a></li>
+									<li><a href="{%url 'AdminLogin'%}" style="color: white; font-weight: 500; padding: 10px 18px; border-radius: 6px; transition: all 0.2s;">
+										<i class="fa fa-shield" style="margin-right: 6px;"></i>Admin</a></li>
+									<li><a href="{%url 'UserRegister'%}" style="color: white; font-weight: 600; padding: 10px 22px; background: rgba(249, 115, 22, 0.95); border-radius: 6px; transition: all 0.2s; border: 2px solid rgba(255,255,255,0.2);">
+										<i class="fa fa-user-plus" style="margin-right: 6px;"></i>Sign Up</a></li>
+
+								</ul>
+							</nav>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<style>
+			.main_nav li a:hover {
+				background: rgba(255,255,255,0.12) !important;
+				transform: translateY(-1px);
+			}
+			
+			.main_nav li a[href*="UserRegister"]:hover {
+				background: rgba(249, 115, 22, 1) !important;
+				border-color: rgba(255,255,255,0.4) !important;
+				box-shadow: 0 3px 8px rgba(249, 115, 22, 0.3);
+			}
+		</style>
+
+		<!-- Header Search Panel -->
+		<div class="header_search_container">
+			<div class="container">
+				<div class="row">
+					<div class="col">
+						<div class="header_search_content d-flex flex-row align-items-center justify-content-end">
+							<form action="#" class="header_search_form">
+								<input type="search" class="search_input" placeholder="Search" required="required">
+								<button class="header_search_button d-flex flex-column align-items-center justify-content-center">
+									<i class="fa fa-search" aria-hidden="true"></i>
+								</button>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	{%block contents%}
+
+    {%endblock%}
+
+
+
+	<footer class="footer" style="background: linear-gradient(135deg, #292524 0%, #44403c 100%); padding: 2.5rem 0; margin-top: 4rem;">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-4 col-md-6 mb-4">
+					<div class="footer_section">
+						<div class="footer_logo" style="margin-bottom: 1.2rem;">
+							<div class="logo_text" style="font-size: 20px; font-weight: 700; color: white;">
+								<i class="fa fa-heartbeat" style="margin-right: 10px; color: #0891b2;"></i>Stress Detection System
+							</div>
+						</div>
+						<p style="color: #d6d3d1; line-height: 1.7; font-size: 14px;">
+							A comprehensive stress detection and mental health monitoring platform designed for IT professionals using advanced AI and machine learning.
+						</p>
+					</div>
+				</div>
+				
+				<div class="col-lg-2 col-md-6 mb-4">
+					<div class="footer_section">
+						<h5 style="color: white; font-weight: 600; margin-bottom: 1.2rem; font-size: 15px;">Quick Links</h5>
+						<ul style="list-style: none; padding: 0;">
+							<li style="margin-bottom: 0.7rem;"><a href="{%url 'index'%}" style="color: #d6d3d1; text-decoration: none; transition: color 0.2s; font-size: 13px;">
+								<i class="fa fa-angle-right" style="font-size: 12px; margin-right: 6px; color: #0891b2;"></i>Home</a></li>
+							<li style="margin-bottom: 0.7rem;"><a href="{%url 'UserLogin'%}" style="color: #d6d3d1; text-decoration: none; transition: color 0.2s; font-size: 13px;">
+								<i class="fa fa-angle-right" style="font-size: 12px; margin-right: 6px; color: #0891b2;"></i>User Portal</a></li>
+							<li style="margin-bottom: 0.7rem;"><a href="{%url 'AdminLogin'%}" style="color: #d6d3d1; text-decoration: none; transition: color 0.2s; font-size: 13px;">
+								<i class="fa fa-angle-right" style="font-size: 12px; margin-right: 6px; color: #0891b2;"></i>Admin Panel</a></li>
+							<li style="margin-bottom: 0.7rem;"><a href="{%url 'UserRegister'%}" style="color: #d6d3d1; text-decoration: none; transition: color 0.2s; font-size: 13px;">
+								<i class="fa fa-angle-right" style="font-size: 12px; margin-right: 6px; color: #0891b2;"></i>Sign Up</a></li>
+						</ul>
+					</div>
+				</div>
+				
+				<div class="col-lg-3 col-md-6 mb-4">
+					<div class="footer_section">
+						<h5 style="color: white; font-weight: 600; margin-bottom: 1.2rem; font-size: 15px;">Key Features</h5>
+						<ul style="list-style: none; padding: 0;">
+							<li style="margin-bottom: 0.7rem; color: #d6d3d1; font-size: 13px;">
+								<i class="fa fa-check" style="margin-right: 6px; color: #059669;"></i>Real-time Monitoring</li>
+							<li style="margin-bottom: 0.7rem; color: #d6d3d1; font-size: 13px;">
+								<i class="fa fa-check" style="margin-right: 6px; color: #059669;"></i>AI Analysis</li>
+							<li style="margin-bottom: 0.7rem; color: #d6d3d1; font-size: 13px;">
+								<i class="fa fa-check" style="margin-right: 6px; color: #059669;"></i>Facial Recognition</li>
+							<li style="margin-bottom: 0.7rem; color: #d6d3d1; font-size: 13px;">
+								<i class="fa fa-check" style="margin-right: 6px; color: #059669;"></i>Data Insights</li>
+						</ul>
+					</div>
+				</div>
+				
+				<div class="col-lg-3 col-md-6 mb-4">
+					<div class="footer_section">
+						<h5 style="color: white; font-weight: 600; margin-bottom: 1.2rem; font-size: 15px;">Get in Touch</h5>
+						<p style="color: #d6d3d1; font-size: 13px; margin-bottom: 0.8rem;">
+							<i class="fa fa-envelope-o" style="margin-right: 8px; color: #0891b2;"></i>
+							info@stressdetection.com
+						</p>
+						<p style="color: #d6d3d1; font-size: 13px; margin-bottom: 0.8rem;">
+							<i class="fa fa-phone" style="margin-right: 8px; color: #0891b2;"></i>
+							+1 (555) 000-1234
+						</p>
+						<p style="color: #d6d3d1; font-size: 13px;">
+							<i class="fa fa-map-marker" style="margin-right: 8px; color: #0891b2;"></i>
+							University Campus
+						</p>
+					</div>
+				</div>
+			</div>
+			
+			<div class="row mt-3 pt-3" style="border-top: 1px solid rgba(255,255,255,0.08);">
+				<div class="col-12 text-center">
+					<p style="color: #a8a29e; margin: 0; font-size: 13px;">
+						© 2024 Stress Detection System - Final Year Engineering Project
+					</p>
+				</div>
+			</div>
+		</div>
+		
+		<style>
+			.footer_section a:hover {
+				color: #0891b2 !important;
+				padding-left: 3px;
+			}
+		</style>
+	</footer>
+</div>
+
+<script src="{%static 'js/jquery-3.2.1.min.js'%}"></script>
+<script src="{%static 'styles/bootstrap4/popper.js'%}"></script>
+<script src="{%static 'styles/bootstrap4/bootstrap.min.js'%}"></script>
+<script src="{%static 'plugins/greensock/TweenMax.min.js'%}"></script>
+<script src="{%static 'plugins/greensock/TimelineMax.min.js'%}"></script>
+<script src="{%static 'plugins/scrollmagic/ScrollMagic.min.js'%}"></script>
+<script src="{%static 'plugins/greensock/animation.gsap.min.js'%}"></script>
+<script src="{%static 'plugins/greensock/ScrollToPlugin.min.js'%}"></script>
+<script src="{%static 'plugins/OwlCarousel2-2.2.1/owl.carousel.js'%}"></script>
+<script src="{%static 'plugins/easing/easing.js'%}"></script>
+<script src="{%static 'plugins/parallax-js-master/parallax.min.js'%}"></script>
+<script src="{%static 'js/custom.js'%}"></script>
+</body>
+</html>

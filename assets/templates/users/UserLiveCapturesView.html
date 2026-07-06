@@ -1,0 +1,65 @@
+{%extends 'users/userbase.html'%}
+{%load static%}
+
+{%block contents%}
+<div class="contact">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="section_title_container text-center">
+                    <h2 class="section_title">My Live Camera Captures</h2>
+                    <div class="section_subtitle"><p>All images captured during live stress detection sessions</p></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="table-responsive">
+                    {% if data %}
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>S.No</th>
+                                <th>Capture Date & Time</th>
+                                <th>Detected Emotion</th>
+                                <th>Image</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in data %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ item.cdate|date:"d M Y, h:i A" }}</td>
+                                <td>
+                                    <span class="badge badge-info" style="font-size: 14px; padding: 8px 12px;">
+                                        {{ item.emotions }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <img src="/media/{{ item.filename }}" 
+                                         alt="Live Capture" 
+                                         style="max-width: 150px; max-height: 150px; border-radius: 5px; cursor: pointer;"
+                                         onclick="window.open('/media/{{ item.filename }}', '_blank')">
+                                    <br>
+                                    <small class="text-muted">Click to view full size</small>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="alert alert-info mt-3">
+                        <strong>Total Captures:</strong> {{ data|length }}
+                    </div>
+                    {% else %}
+                    <div class="alert alert-warning text-center">
+                        <h4>No live captures found!</h4>
+                        <p>Start a live detection session to capture images.</p>
+                        <a href="{% url 'UserHome' %}" class="btn btn-primary">Go to Dashboard</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

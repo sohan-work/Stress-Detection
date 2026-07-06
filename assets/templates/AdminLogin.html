@@ -1,0 +1,83 @@
+{%extends 'base.html'%}
+{%load static%}
+
+{%block contents%}
+
+<div class="login-section" style="padding: 80px 0; min-height: 80vh; display: flex; align-items: center; background: linear-gradient(135deg, #f97316 0%, #fb923c 100%); position: relative;">
+	<!-- Modern office background -->
+	<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80') center/cover; opacity: 0.08;"></div>
+	<div class="container" style="position: relative; z-index: 2;">
+		<div class="row justify-content-center">
+			<div class="col-lg-5 col-md-7">
+				<div class="modern-card" style="padding: 3rem;">
+					<div class="text-center mb-4">
+						<div style="width: 75px; height: 75px; background: linear-gradient(135deg, #f97316, #fb923c); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 22px;">
+							<i class="fa fa-shield" style="font-size: 34px; color: white;"></i>
+						</div>
+						<h2 style="font-size: 30px; font-weight: 700; color: var(--dark-text); margin-bottom: 7px;">
+							Admin Login
+						</h2>
+						<p style="font-size: 15px; color: var(--gray-text);">
+							Secure access to administration dashboard
+						</p>
+					</div>
+					
+					{% if messages %}
+					<div class="alert alert-modern" style="background: #fee2e2; color: #991b1b; margin-bottom: 24px;">
+						{% for message in messages %}
+						<i class="fa fa-exclamation-circle" style="margin-right: 8px;"></i>{{ message }}
+						{% endfor %}
+					</div>
+					{% endif %}
+					
+					<form action="{%url 'AdminLoginCheck'%}" method="POST">
+						{% csrf_token %}
+						<div class="form-group" style="margin-bottom: 20px;">
+							<label style="font-weight: 600; color: var(--dark-text); margin-bottom: 8px; display: block;">
+								<i class="fa fa-user-circle" style="margin-right: 6px; color: #f97316;"></i>Admin ID
+							</label>
+							<input type="text" class="modern-input" name="loginid" required placeholder="Enter admin ID" style="width: 100%;">
+						</div>
+						
+						<div class="form-group" style="margin-bottom: 24px;">
+							<label style="font-weight: 600; color: var(--dark-text); margin-bottom: 8px; display: block;">
+								<i class="fa fa-key" style="margin-right: 6px; color: #f97316;"></i>Password
+							</label>
+							<input type="password" class="modern-input" name="pswd" required placeholder="Enter admin password" style="width: 100%;">
+						</div>
+						
+						<div class="form-group" style="margin-bottom: 24px;">
+							<label style="display: flex; align-items: center; color: var(--gray-text); font-size: 14px; cursor: pointer;">
+								<input type="checkbox" style="margin-right: 8px;">
+								Keep me logged in
+							</label>
+						</div>
+						
+						<button type="submit" class="btn-modern" style="width: 100%; margin-bottom: 20px; background: linear-gradient(135deg, #f97316, #fb923c); color: white; box-shadow: 0 4px 15px rgba(249, 115, 22, 0.35); padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: 15px; transition: all 0.2s ease; border: none;">
+							<i class="fa fa-sign-in" style="margin-right: 8px;"></i>Access Admin Dashboard
+						</button>
+						
+						<div class="text-center">
+							<p style="color: var(--gray-text); font-size: 15px; margin: 0;">
+								Not an admin? 
+								<a href="{%url 'UserLogin'%}" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
+									User Login
+								</a>
+							</p>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.login-section button[type="submit"]:hover {
+		background: linear-gradient(135deg, #fb923c, #f97316);
+		box-shadow: 0 6px 20px rgba(249, 115, 22, 0.45);
+		transform: translateY(-1px);
+	}
+</style>
+
+{%endblock%}
